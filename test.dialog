@@ -1,0 +1,65 @@
+npc "Henry" {
+  quest "mcmmo:firstia/meet_the_meat" criteria "talk_to_henry" false {
+    line "Ah! A customer! Or perhaps... a disciple?" delay 10
+    line "Tell me, stranger, do you #feel# it?" delay 10
+    line "That scent... that #divine aroma# of potential sizzling in the air?"
+
+    choice {
+      "I guess? Smells like meat." -> {
+        line "Exactly! You #understand!# The spirit of beef is strong in you." delay 10
+      }
+      "What are you talking about?" -> {
+        line "What am I talking about? #Beef!# The essence of life itself!" delay 10
+      }
+    }
+
+    line "Bring me ten slabs of Prime Firstian Beef from the roaming cattle." delay 10
+    line "Treat them with respect. Each cut is a prayer."
+
+    choice {
+      "Accept" -> {
+        run "advancement grant @s only mcmmo:firstia/meet_the_meat talk_to_henry"
+      }
+      "Decline" -> {
+        exit
+      }
+    }
+  }
+}
+
+npc "Tess" {
+  line "Hello World!"
+  
+  choice {
+    "Yes" -> {
+      line "No!"
+
+      choice {
+        "Why?" -> {
+          line "idk..."
+
+          choice {
+            "Okay..." -> {
+              line ":("
+            }
+          }
+        }
+        "Okay" -> {
+          line "Sadge..."
+        }
+      }
+    }
+    "No" -> {
+      line "Yes!"
+
+      choice {
+        "Why?" -> {
+          line "Yippee!"
+        }
+        "Okay" -> {
+          exit
+        }
+      }
+    }
+  }
+}
